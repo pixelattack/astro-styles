@@ -1,6 +1,17 @@
 {
   "name": "@pixelattack/astro-styles",
   "version": "0.1.0",
+  "description": "Sass framework for Astro sites: ITCSS layers, Utopia fluid type and space scales, and BEM classes.",
+  "keywords": [
+    "astro",
+    "sass",
+    "scss",
+    "css-framework",
+    "itcss",
+    "utopia",
+    "bem"
+  ],
+  "homepage": "https://github.com/pixelattack/astro-styles#readme",
   "license": "MIT",
   "repository": {
     "type": "git",
