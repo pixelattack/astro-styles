@@ -19,7 +19,17 @@ import "../styles/main.scss";
 ---
 ```
 
-`main.scss` is yours: load your own components there. To change a setting, create `src/styles/_settings.scss` and load it in `astro.config.mjs`. See the [docs](https://github.com/pixelattack/astro-styles/tree/main/docs).
+`main.scss` is yours: load your own components there.
+
+To change a setting, create `src/styles/_settings.scss`:
+
+```scss
+@use "@pixelattack/astro-styles/styles/settings" with (
+  $theme: blue
+);
+```
+
+Then load it in `astro.config.mjs`. See [Changing a setting](https://github.com/pixelattack/astro-styles/blob/main/docs/01-settings/config.md#changing-a-setting).
 
 ### PurgeCSS
 
