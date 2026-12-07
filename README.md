@@ -1,4 +1,4 @@
-# @pixelattack/astro-styles
+# Astro Styles
 
 A Sass framework for Astro: settings, tools, tokens, elements, objects, example components and utilities, in cascade layers.
 
