@@ -1,0 +1,39 @@
+/* #DIALOG */
+
+@use "../tools" as t;
+
+@layer elements {
+  /*
+   * 1. `100%` keeps a dialog opened with `show()` inside its container. A modal
+   *    dialog is also capped by the browser's own `max-width`, which leaves a
+   *    gap around it on small screens.
+   * 2. Invisible normally. Forced colors drop the shadow and paint the dialog
+   *    and the page the same color, but give this border a visible one, so the
+   *    dialog keeps its edge.
+   * 3. Browsers give dialogs their own `color: CanvasText`, so they don't
+   *    inherit the page's text color.
+   * 4. Stop scrolling inside a modal dialog, or on its backdrop, from scrolling
+   *    the page.
+   * 5. `overscroll-behavior` only works on a scroll container. The browser
+   *    makes a modal dialog one with `overflow: auto`; this makes the backdrop
+   *    one.
+   */
+  dialog {
+    inline-size: min(30rem, 100%); /* 1 */
+    padding: t.space(s-m);
+    border: var(--border-width-primary) var(--border-style-primary) transparent; /* 2 */
+    border-radius: var(--border-radius-primary);
+    background-color: var(--background-color-primary);
+    box-shadow: var(--box-shadow-complementary);
+    color: var(--foreground-color-complementary); /* 3 */
+
+    &:modal {
+      overscroll-behavior: contain; /* 4 */
+    }
+
+    &::backdrop {
+      overflow: hidden; /* 5 */
+      overscroll-behavior: contain; /* 4 */
+    }
+  }
+}

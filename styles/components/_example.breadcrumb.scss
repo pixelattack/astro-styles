@@ -1,0 +1,40 @@
+/* #BREADCRUMBS */
+
+@use "../tools" as t;
+
+@layer components {
+  .c-breadcrumbs {
+    --breadcrumbs-gap: #{t.space(xs)};
+
+    & ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 0;
+      gap: var(--breadcrumbs-gap);
+      font-size: var(--font-size-content-xsmall);
+      list-style: none;
+    }
+
+    & li {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      gap: var(--breadcrumbs-gap);
+    }
+
+    & li + li::before {
+      content: "\203A";
+      pointer-events: none;
+      user-select: none;
+    }
+
+    & a {
+      text-decoration: none;
+    }
+
+    & [aria-current="page"] {
+      font-weight: var(--font-weight-highlight);
+    }
+  }
+}

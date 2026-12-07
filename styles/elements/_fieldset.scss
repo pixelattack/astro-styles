@@ -1,0 +1,18 @@
+/* #FIELDSET */
+
+@use "../tools" as t;
+
+@layer elements {
+  fieldset {
+    padding: t.space(xs-s);
+    /* Forced colors in Firefox swap this for the UA's default fieldset border, which is nearly invisible rgb(240, 240, 240). Chromium uses `CanvasText`. */
+    border: var(--border-width-primary) solid var(--border-color-muted);
+  }
+
+  legend {
+    color: var(--foreground-color-muted);
+    font-weight: var(--font-weight-highlight);
+    font-size: var(--font-size-content-xsmall);
+    text-transform: uppercase;
+  }
+}

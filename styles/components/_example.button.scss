@@ -1,0 +1,71 @@
+/* #BUTTON */
+
+@use "../tools" as t;
+
+@layer components {
+  .c-button {
+    --button-background-color: var(--background-color-interactive);
+    --button-background-color-engaged: var(
+      --background-color-interactive-engaged
+    );
+    --button-foreground-color: var(--color-complementary-010);
+    --button-foreground-color-engaged: var(--color-complementary-010);
+    --button-border-color: transparent;
+    --button-padding: #{t.space(s)};
+    --button-font-size: var(--font-size-content-small);
+    display: inline-block;
+    padding: var(--button-padding);
+    border-width: var(--border-width-primary);
+    border-style: var(--border-style-primary);
+    border-radius: var(--border-radius-primary);
+    border-color: var(--button-border-color);
+    background-color: var(--button-background-color);
+    color: var(--button-foreground-color);
+    font-size: var(--button-font-size);
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    transition-duration: var(--motion-duration-primary);
+    transition-property: background-color, color, border-color;
+    transition-timing-function: var(--motion-timing-function-primary);
+
+    &:hover,
+    &:active,
+    &:focus-visible {
+      background-color: var(--button-background-color-engaged);
+      color: var(--button-foreground-color-engaged);
+    }
+  }
+
+  .c-button--primary {
+    --button-background-color: var(--color-complementary-110);
+    --button-background-color-engaged: var(--color-complementary-080);
+    --button-foreground-color: var(--color-complementary-010);
+    --button-foreground-color-engaged: var(--color-complementary-010);
+  }
+
+  .c-button--ghost {
+    --button-background-color: transparent;
+    --button-background-color-engaged: var(--color-complementary-010);
+    --button-foreground-color: var(--color-complementary-090);
+    --button-foreground-color-engaged: var(--color-complementary-090);
+    --button-border-color: var(--border-color-muted);
+  }
+
+  .c-button--small {
+    --button-padding: #{t.space(xs)};
+    --button-font-size: var(--font-size-content-xsmall);
+  }
+
+  .c-button--large {
+    --button-padding: #{t.space(m)};
+    --button-font-size: var(--font-size-content-medium);
+  }
+
+  .c-button--icon {
+    display: inline-grid;
+    grid-template-rows: 1lh;
+    grid-template-columns: 1lh;
+    place-items: center;
+  }
+}

@@ -1,0 +1,234 @@
+@use "sass:meta";
+@use "utopia-core-scss/src/utopia";
+@use "../settings/utopia-config";
+
+@layer generic {
+  /* PRIMITIVES COLLECTION */
+
+  :root {
+    /* Spacings */
+    @include utopia.generateSpaceScale(utopia-config.$space-scale-config);
+
+    /* Border widths */
+    --border-width-xxsmall: 0.0625rem;
+    --border-width-xsmall: 0.125rem;
+    --border-width-small: 0.25rem;
+    --border-width-medium: 0.375rem;
+    --border-width-large: 0.5rem;
+    --border-width-xlarge: 0.625rem;
+    --border-width-xxlarge: 0.75rem;
+
+    /* Border radii */
+    --border-radius-xxsmall: 0.125rem;
+    --border-radius-xsmall: 0.25rem;
+    --border-radius-small: 0.375rem;
+    --border-radius-medium: 0.5rem;
+    --border-radius-large: 0.75rem;
+    --border-radius-xlarge: 1rem;
+    --border-radius-xxlarge: 1.5rem;
+
+    /* Outline widths */
+    --outline-width-xxsmall: 0.0625rem;
+    --outline-width-xsmall: 0.125rem;
+    --outline-width-small: 0.25rem;
+    --outline-width-medium: 0.375rem;
+    --outline-width-large: 0.5rem;
+    --outline-width-xlarge: 0.625rem;
+    --outline-width-xxlarge: 0.75rem;
+
+    /* Outline offsets */
+    --outline-offset-xxsmall: 0.0625rem;
+    --outline-offset-xsmall: 0.125rem;
+    --outline-offset-small: 0.25rem;
+    --outline-offset-medium: 0.375rem;
+    --outline-offset-large: 0.5rem;
+    --outline-offset-xlarge: 0.625rem;
+    --outline-offset-xxlarge: 0.75rem;
+
+    /* Box shadows */
+    --box-shadow-xsmall:
+      0 0.0625rem 0.125rem 0 oklch(from var(--black) l c h / 0.2),
+      0 0.125rem 0.25rem 0 oklch(from var(--black) l c h / 0.2);
+    --box-shadow-small:
+      0 0.125rem 0.25rem 0 oklch(from var(--black) l c h / 0.2),
+      0 0.25rem 0.5rem 0 oklch(from var(--black) l c h / 0.2);
+    --box-shadow-medium:
+      0 0.25rem 0.5rem 0 oklch(from var(--black) l c h / 0.2),
+      0 0.5rem 1rem 0 oklch(from var(--black) l c h / 0.2);
+    --box-shadow-large:
+      0 0.5rem 1rem 0 oklch(from var(--black) l c h / 0.2),
+      0 1.25rem 1rem -0.5rem oklch(from var(--black) l c h / 0.2);
+    --box-shadow-xlarge:
+      0 1rem 1.5rem 0 oklch(from var(--black) l c h / 0.2),
+      0 2rem 1.5rem -1rem oklch(from var(--black) l c h / 0.2);
+
+    /* Font weights */
+    --font-weight-thin: 100;
+    --font-weight-extralight: 200;
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+
+    /* Font sizes */
+    @include utopia.generateTypeScale(utopia-config.$type-scale-config);
+
+    --font-size-heading-six: var(--step-0);
+    --font-size-heading-five: var(--step-1);
+    --font-size-heading-four: var(--step-2);
+    --font-size-heading-three: var(--step-3);
+    --font-size-heading-two: var(--step-4);
+    --font-size-heading-one: var(--step-5);
+
+    --font-size-content-xsmall: var(--step--2);
+    --font-size-content-small: var(--step--1);
+    --font-size-content-medium: var(--step-0);
+    --font-size-content-large: var(--step-1);
+    --font-size-content-xlarge: var(--step-2);
+
+    /* Line heights */
+    --line-height-tight: 1.1;
+    --line-height-snug: 1.25;
+    --line-height-relaxed: 1.5;
+
+    /* Font families */
+    --font-family-system:
+      system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-family-monospace:
+      ui-monospace, Menlo, "Cascadia Mono", Consolas, "DejaVu Sans Mono",
+      monospace;
+
+    /* Letter spacings */
+    --letter-spacing-tighter: -0.05em;
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: normal;
+    --letter-spacing-wide: 0.025em;
+    --letter-spacing-wider: 0.05em;
+
+    /* Text decoration thickness */
+    --text-decoration-thickness-xxsmall: 0.0625em;
+    --text-decoration-thickness-xsmall: 0.125em;
+    --text-decoration-thickness-small: 0.25em;
+    --text-decoration-thickness-medium: 0.375em;
+    --text-decoration-thickness-large: 0.5em;
+    --text-decoration-thickness-xlarge: 0.625em;
+    --text-decoration-thickness-xxlarge: 0.75em;
+
+    /* Text underline offsets */
+    --text-underline-offset-xxsmall: 0.0625em;
+    --text-underline-offset-xsmall: 0.125em;
+    --text-underline-offset-small: 0.25em;
+    --text-underline-offset-medium: 0.375em;
+    --text-underline-offset-large: 0.5em;
+    --text-underline-offset-xlarge: 0.625em;
+    --text-underline-offset-xxlarge: 0.75em;
+
+    /* Opacities */
+    --opacity-low: 0.2;
+    --opacity-medium: 0.4;
+    --opacity-high: 0.7;
+    --opacity-full: 1;
+
+    /* Motion durations */
+    --motion-duration-none: 0s;
+    --motion-duration-fast: 175ms;
+    --motion-duration-normal: 300ms;
+    --motion-duration-slow: 500ms;
+
+    /* Motion timing functions */
+    --motion-timing-function-linear: linear;
+    --motion-timing-function-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --motion-timing-function-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --motion-timing-function-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* The color primitives and the ALIASES COLLECTION */
+  @include meta.load-css("colors");
+
+  /* SEMANTIC COLLECTION */
+
+  :root {
+    /* Border */
+    --border-width-primary: var(--border-width-xxsmall);
+    --border-style-primary: solid;
+    --border-radius-primary: var(--border-radius-xxsmall);
+    --border-color-primary: var(--color-complementary-060);
+    --border-color-muted: var(--color-complementary-020);
+    --border-color-warning: var(--color-warning-060);
+    --border-color-error: var(--color-error-060);
+    --border-color-success: var(--color-success-060);
+    --border-color-info: var(--color-info-060);
+
+    /* Outlines */
+    --outline-color-primary: var(--color-complementary-080);
+    --outline-style-primary: solid;
+    --outline-width-primary: var(--outline-width-xsmall);
+    --outline-offset-primary: var(--outline-offset-xsmall);
+
+    /* Background colors */
+    --background-color-primary: var(--color-dominant-010);
+    --background-color-complementary: var(--color-complementary-010);
+    --background-color-interactive: var(--color-complementary-100);
+    --background-color-interactive-engaged: var(--color-complementary-080);
+    --background-color-warning: var(--color-warning-010);
+    --background-color-error: var(--color-error-010);
+    --background-color-success: var(--color-success-010);
+    --background-color-info: var(--color-info-010);
+
+    /* Box shadows */
+    --box-shadow-primary: var(--box-shadow-small);
+    --box-shadow-complementary: var(--box-shadow-xlarge);
+
+    /* Foreground colors */
+    --foreground-color-primary: var(--color-complementary-100);
+    --foreground-color-complementary: var(--color-complementary-100);
+    --foreground-color-interactive: var(--color-complementary-100);
+    --foreground-color-interactive-engaged: var(--color-complementary-080);
+    --foreground-color-highlight: var(--color-accent-070);
+    --foreground-color-muted: var(--color-complementary-070);
+    --foreground-color-warning: var(--color-warning-100);
+    --foreground-color-error: var(--color-error-100);
+    --foreground-color-success: var(--color-success-100);
+    --foreground-color-info: var(--color-info-100);
+
+    /* Font weights */
+    --font-weight-primary: var(--font-weight-light);
+    --font-weight-complementary: var(--font-weight-light);
+    --font-weight-highlight: var(--font-weight-bold);
+
+    /* Font families */
+    --font-family-primary: var(--font-family-system);
+    --font-family-complementary: var(--font-family-system);
+
+    /* Letter spacings */
+    --letter-spacing-complementary: var(--letter-spacing-normal);
+    --letter-spacing-highlight: var(--letter-spacing-wide);
+
+    /* Markers */
+    --marker-primary: disc;
+    --marker-complementary: lower-roman;
+
+    /* Text decorations */
+    --text-decoration-line-primary: underline;
+    --text-decoration-style-primary: solid;
+    --text-decoration-color-primary: currentcolor;
+    --text-decoration-thickness-primary: var(
+      --text-decoration-thickness-xxsmall
+    );
+
+    /* Opacities */
+    --opacity-disabled: var(--opacity-medium);
+
+    /* Motion */
+    --motion-duration-primary: var(--motion-duration-fast);
+    --motion-timing-function-primary: var(--motion-timing-function-ease-in-out);
+
+    /* Forced colors show disabled with `GrayText`, so nothing fades. */
+    @media (forced-colors: active) {
+      --opacity-disabled: var(--opacity-full);
+    }
+  }
+}

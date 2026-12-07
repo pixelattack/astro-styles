@@ -1,0 +1,19 @@
+/* #LABEL */
+
+@use "../tools" as t;
+
+@layer elements {
+  /*
+   * A label right before its control goes on its own line above it. Checkbox
+   * and radio wrap their input in the label, so their labels are in their own
+   * files.
+   */
+  label:has(+ :where(input:not([type="radio"], [type="checkbox"]), textarea)) {
+    display: block;
+    margin-block-end: t.space(2xs);
+    color: var(--foreground-color-muted);
+    font-weight: var(--font-weight-highlight);
+    font-size: var(--font-size-content-xsmall);
+    text-transform: uppercase;
+  }
+}

@@ -1,0 +1,61 @@
+/* #CONFIG */
+
+@use "sass:map";
+@use "sass:meta";
+
+$env: "dev" !default;
+
+$responsive-classes: true !default;
+
+$viewport: (
+  min: 320,
+  max: 1480,
+) !default;
+
+$breakpoints: (
+  mobile: map.get($viewport, min) * 1px,
+  tablet: 600px,
+  laptop: 960px,
+  desktop: 1280px,
+  wide: map.get($viewport, max) * 1px,
+) !default;
+
+$show-breakpoints: map.keys($breakpoints) !default;
+
+$grid: (
+  narrow: 640,
+  content: 800,
+  wide: 1200,
+  extra-wide: map.get($viewport, max),
+  gutter: "xs-l",
+) !default;
+
+$type-scale: (
+  "minFontSize": 14,
+  "maxFontSize": 18,
+  "minTypeScale": 1.2,
+  "maxTypeScale": 1.25,
+) !default;
+
+/* prettier-ignore */
+$space-scale: (
+  "minSize": 14,
+  "maxSize": 18,
+  "positiveSteps": (1.5, 2, 3, 4, 6),
+  "negativeSteps": (0.75, 0.5, 0.25),
+  "customSizes": ("3xs-s", "2xs-m", "xs-l", "s-xl", "m-2xl", "l-3xl", "xl-3xl"),
+) !default;
+
+/* red, bronze, green, teal, sky, blue, indigo, purple, magenta */
+$theme: magenta !default;
+
+/* Checks, not settings: they stop the build on a wrong value. */
+@if meta.type-of($responsive-classes) != "bool" {
+  @error "`$responsive-classes` must be true or false, not `#{meta.inspect($responsive-classes)}`.";
+}
+
+@each $name in $show-breakpoints {
+  @if not map.has-key($breakpoints, $name) {
+    @error "`$show-breakpoints` has `#{meta.inspect($name)}`, which isn't in `$breakpoints`.";
+  }
+}

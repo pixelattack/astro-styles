@@ -1,0 +1,30 @@
+@layer utilities {
+  @each $name in (xlarge, large, medium, small, xsmall) {
+    .u-font-size-#{$name} {
+      font-size: var(--font-size-content-#{$name});
+    }
+  }
+
+  .u-font-size-xlarge,
+  .u-font-size-large {
+    line-height: var(--line-height-snug);
+  }
+
+  @each $level, $name in (1: one, 2: two, 3: three, 4: four, 5: five, 6: six) {
+    .u-h#{$level} {
+      font-size: var(--font-size-heading-#{$name});
+    }
+  }
+
+  .u-h1,
+  .u-h2,
+  .u-h3 {
+    line-height: var(--line-height-tight);
+  }
+
+  .u-h4,
+  .u-h5,
+  .u-h6 {
+    line-height: var(--line-height-snug);
+  }
+}

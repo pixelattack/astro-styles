@@ -1,0 +1,27 @@
+/* #MQ */
+
+/* A tool for media queries by breakpoint name, from `config.$breakpoints`:
+ *
+ *   .c-card {
+ *     @include t.mq($from: tablet) {
+ *       display: grid;
+ *     }
+ *   }
+ *
+ * With `tablet: 600px`, this prints `@media (min-width: 37.5em)`. `$until`
+ * gives a max-width, and both together give a range.
+ *
+ * It comes from sass-mq, and this file passes on `mq()` and
+ * `show-breakpoints()` only.
+ *
+ * The tools index passes on `mq()` only. `show-breakpoints()` prints a label
+ * with the active breakpoint in the corner of the page, and only
+ * `generic/_breakpoints-label.scss` calls it, when `$env` is "dev".
+ */
+
+@use "../settings/config";
+
+/* prettier-ignore */
+@forward "sass-mq" show mq, show-breakpoints with (
+  $breakpoints: config.$breakpoints
+);

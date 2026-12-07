@@ -1,0 +1,33 @@
+/* #HEADINGS */
+
+@layer elements {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--foreground-color-primary);
+    font-weight: var(--font-weight-complementary);
+    font-family: var(--font-family-complementary);
+    letter-spacing: var(--letter-spacing-complementary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: var(--line-height-tight);
+  }
+
+  h4,
+  h5,
+  h6 {
+    line-height: var(--line-height-snug);
+  }
+
+  @each $level, $name in (1: one, 2: two, 3: three, 4: four, 5: five, 6: six) {
+    h#{$level} {
+      font-size: var(--font-size-heading-#{$name});
+    }
+  }
+}

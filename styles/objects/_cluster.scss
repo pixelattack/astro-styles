@@ -1,0 +1,23 @@
+/* #CLUSTER */
+
+@use "../tools" as t;
+
+$cluster-properties: (gap, direction, wrap, justify, align);
+
+@each $name in $cluster-properties {
+  @property --cluster-#{$name} {
+    syntax: "*";
+    inherits: false;
+  }
+}
+
+@layer objects {
+  .o-cluster {
+    display: flex;
+    flex-direction: var(--cluster-direction, row);
+    flex-wrap: var(--cluster-wrap, wrap);
+    align-items: var(--cluster-align, center);
+    justify-content: var(--cluster-justify, flex-start);
+    gap: var(--cluster-gap, t.space(s));
+  }
+}

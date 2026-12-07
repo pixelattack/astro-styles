@@ -1,0 +1,58 @@
+/* #OFFSETS */
+
+/*
+ * Move an `o-layout__item` along the row without changing the HTML. The
+ * item keeps its place, so push one item and pull the other to swap them:
+ *
+ *   <div class="o-layout">
+ *     <div class="o-layout__item u-width-8/12@tablet u-push-4/12@tablet">
+ *       main
+ *     </div>
+ *     <div class="o-layout__item u-width-4/12@tablet u-pull-8/12@tablet">
+ *       sidebar
+ *     </div>
+ *   </div>
+ *
+ */
+
+@use "../../tools/" as t;
+@use "../shared";
+
+$offset-fractions: 1 2 3 4 5 6 7 8 9 10 11 12 !default;
+
+$_fractions: t.fraction-values($offset-fractions);
+
+/* `.u-push-<n>/<d>` and `.u-pull-<n>/<d>` for every fraction of each
+ * denominator, plus `-none`. A fraction class sets `position` and both
+ * insets, so they can't go through `generic-utility-classes`. */
+@mixin -offsets($breakpoint) {
+  @each $fraction, $offset in $_fractions {
+    $fraction: shared.escape($fraction);
+
+    .u-push-#{$fraction}#{$breakpoint} {
+      position: relative;
+      inset-inline-end: auto;
+      inset-inline-start: $offset;
+    }
+
+    .u-pull-#{$fraction}#{$breakpoint} {
+      position: relative;
+      inset-inline-end: $offset;
+      inset-inline-start: auto;
+    }
+  }
+
+  .u-push-none#{$breakpoint} {
+    inset-inline-start: auto;
+  }
+
+  .u-pull-none#{$breakpoint} {
+    inset-inline-end: auto;
+  }
+}
+
+@layer utilities {
+  @include shared.responsive using ($breakpoint) {
+    @include -offsets($breakpoint);
+  }
+}

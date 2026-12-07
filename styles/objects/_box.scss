@@ -1,0 +1,43 @@
+/* #BOX */
+
+@use "../tools" as t;
+
+@layer objects {
+  .o-box {
+    --_box-padding: #{t.space(s-m)};
+    display: block;
+    padding: var(--_box-padding);
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  /*
+   * Change the padding. The default is the medium size, so there's no
+   * `--medium`. `--flush` removes it.
+   */
+  .o-box--flush {
+    --_box-padding: 0;
+  }
+
+  .o-box--xsmall {
+    --_box-padding: #{t.space(2xs-xs)};
+  }
+
+  .o-box--small {
+    --_box-padding: #{t.space(xs-s)};
+  }
+
+  .o-box--large {
+    --_box-padding: #{t.space(m-l)};
+  }
+
+  .o-box--xlarge {
+    --_box-padding: #{t.space(l-xl)};
+  }
+
+  .o-box--2xlarge {
+    --_box-padding: #{t.space(xl-2xl)};
+  }
+}

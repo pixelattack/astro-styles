@@ -1,0 +1,103 @@
+/* #CHECKBOX */
+
+@layer elements {
+  /* The input is inside its label, so the gap between them is clickable too. */
+
+  /*
+   * 1. Turns off browser's built-in drawing
+   * 2. Makes the input the reference box for its own mark
+   * 3. Stops a long label from squeezing the input (label rule is display: inline-flex)
+   * 4. Remove browser's built-in margin. Label gap adds the gap.
+   * 5. Colors the mark; the mask only gives it its shape
+   * 6. Generates the pseudo-element; without it nothing renders
+   * 7. Passes WCAG: disabled controls are exempt from the contrast minimums
+   * 8. Cuts the background to a checkmark, centered and scaled to fit
+   * 9. The reset's `:disabled` doesn't match the label
+   * 10. The label already fades its input; don't fade it twice
+   * 11. Enabled only: any cursor here beats the reset's `:disabled`, a lower layer
+   */
+
+  input:where([type="checkbox"]) {
+    appearance: none; /* 1 */
+    position: relative; /* 2 */
+    flex-shrink: 0; /* 3 */
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0; /* 4 */
+    border: var(--border-width-primary) solid var(--border-color-primary);
+    border-radius: var(--border-radius-primary);
+    outline-offset: 0;
+    background-color: var(--background-color-primary);
+
+    &:checked::after,
+    &:indeterminate::after {
+      position: absolute; /* 2 */
+      inset: 0;
+      background-color: var(--background-color-interactive); /* 5 */
+      content: ""; /* 6 */
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8 3 3 6-6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
+        no-repeat center / contain; /* 8 */
+    }
+
+    /* A dash for the mixed state, set from JavaScript. */
+    &:indeterminate::after {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+    }
+
+    /*
+     * Forced colors paint backgrounds in the page color, which would hide the
+     * mark, so it's drawn in the text color. System colors are never replaced,
+     * so nothing opts out.
+     */
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      background-color: Canvas;
+
+      &:checked::after,
+      &:indeterminate::after {
+        background-color: CanvasText;
+      }
+
+      &:disabled {
+        border-color: GrayText;
+      }
+
+      &:disabled::after {
+        background-color: GrayText;
+      }
+    }
+
+    &:enabled {
+      cursor: pointer; /* 11 */
+    }
+
+    &:disabled {
+      opacity: var(--opacity-disabled); /* 7 */
+    }
+
+    &:focus-visible {
+      border-color: transparent;
+    }
+  }
+
+  label:where(:has(> input[type="checkbox"])) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch; /* 4 */
+    font-size: var(--font-size-content-small);
+    cursor: pointer;
+  }
+
+  label:where(:has(> input[type="checkbox"]:disabled)) {
+    cursor: not-allowed; /* 9 */
+    opacity: var(--opacity-disabled);
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+
+  label > input:where([type="checkbox"]):disabled {
+    opacity: 1; /* 10 */
+  }
+}

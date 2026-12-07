@@ -1,0 +1,36 @@
+/* #PAGE */
+
+@layer elements {
+  /*
+   * The CSS has to follow the meta, because any `color-scheme` here beats it.
+   * The base stays `light dark` so the page follows the system without JS.
+   * Forced colors skip the pins: the user's palette decides light or dark.
+   */
+  :root {
+    color-scheme: light dark;
+
+    @media (forced-colors: none) {
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+    }
+  }
+
+  body {
+    background-color: var(--background-color-primary);
+    color: var(--foreground-color-primary);
+    font-weight: var(--font-weight-primary);
+    font-size: var(--font-size-content-medium);
+    line-height: var(--line-height-relaxed);
+    font-family: var(--font-family-primary);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-110);
+    color: var(--color-accent-010);
+  }
+}

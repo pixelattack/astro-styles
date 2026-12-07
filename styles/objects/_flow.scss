@@ -1,0 +1,33 @@
+/* #FLOW */
+
+/*
+ * Never make a flow a direct child of another flow. The outer flow reads
+ * `--flow-space` on each child, so the inner flow's own value would also set
+ * the space above it. Put a wrapper in between: the outer flow spaces the
+ * wrapper, and the inner flow only spaces its own children.
+ *
+ *   <div class="o-flow">
+ *     <section>
+ *       <div class="o-flow" style="--flow-space: 0.5em;">
+ *         <h2>Title</h2>
+ *         <p>Text</p>
+ *       </div>
+ *     </section>
+ *     <section></section>
+ *   </div>
+ */
+
+@layer objects {
+  /* Clear children's own margins, so only the rule below spaces them. */
+  .o-flow > * {
+    margin-block: 0;
+  }
+
+  /*
+   * Space each child from the one before it. `em` is the child's own font
+   * size, even in a `--flow-space` set on the flow.
+   */
+  .o-flow > * + * {
+    margin-block-start: var(--flow-space, 1em);
+  }
+}

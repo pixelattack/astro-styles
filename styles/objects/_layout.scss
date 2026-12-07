@@ -1,0 +1,169 @@
+/* #LAYOUT */
+
+@use "../tools" as t;
+
+/*
+ * Rows of items with a gutter between them. Width utilities size the items:
+ *
+ *   <div class="o-layout">
+ *     <div class="o-layout__item u-width-1/2@tablet">
+ *       <div class="o-box">lorem50</div>
+ *     </div>
+ *     <div class="o-layout__item u-width-1/2@tablet">
+ *       <div class="o-box">lorem100</div>
+ *     </div>
+ *   </div>
+ *
+ */
+
+@layer objects {
+  .o-layout {
+    --_layout-gutter: #{t.space(s-m)};
+    display: flex;
+    row-gap: var(--_layout-gutter);
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-inline-start: calc(-1 * var(--_layout-gutter));
+    padding: 0;
+    list-style: none;
+  }
+
+  .o-layout__item {
+    width: 100%;
+    padding-inline-start: var(--_layout-gutter);
+  }
+
+  /*
+   * Change the gutter between items, across and down. The sizes match
+   * `o-box`'s, name for name. The default is the medium size, so there's no
+   * `--medium`. `--flush` removes it.
+   */
+  .o-layout--flush {
+    --_layout-gutter: 0px;
+  }
+
+  .o-layout--xsmall {
+    --_layout-gutter: #{t.space(2xs-xs)};
+  }
+
+  .o-layout--small {
+    --_layout-gutter: #{t.space(xs-s)};
+  }
+
+  .o-layout--large {
+    --_layout-gutter: #{t.space(m-l)};
+  }
+
+  .o-layout--xlarge {
+    --_layout-gutter: #{t.space(l-xl)};
+  }
+
+  .o-layout--2xlarge {
+    --_layout-gutter: #{t.space(xl-2xl)};
+  }
+
+  /*
+   * Align items vertically within each row: `--middle` centres them,
+   * `--bottom` lines up their bottom edges.
+   *
+   *   <div class="o-layout o-layout--middle">
+   *     <div class="o-layout__item u-width-1/2@tablet">lorem50</div>
+   *     <div class="o-layout__item u-width-1/2@tablet">lorem100</div>
+   *   </div>
+   *
+   */
+  .o-layout--middle {
+    align-items: center;
+  }
+
+  .o-layout--bottom {
+    align-items: flex-end;
+  }
+
+  /*
+   * Items in a row match the tallest one, and so does the child inside each
+   * item. Give each item exactly one child, such as a wrapper.
+   *
+   *   <div class="o-layout o-layout--stretch">
+   *     <div class="o-layout__item u-width-1/2@tablet">
+   *       <div class="o-box">lorem50</div>
+   *     </div>
+   *     <div class="o-layout__item u-width-1/2@tablet">
+   *       <div class="o-box">lorem100</div>
+   *     </div>
+   *   </div>
+   *
+   */
+  .o-layout--stretch {
+    align-items: stretch;
+
+    /*
+     * Makes the child stretch to the item's height.
+     *
+     * WARNING: give each item one child, such as a wrapper. The item is
+     * `display: flex`, so its children sit in a row, side by side.
+     *
+     *   <div class="o-layout__item">
+     *     <div class="o-box">
+     *       <h3>Heading</h3>
+     *       <p>Paragraph</p>
+     *     </div>
+     *   </div>
+     *
+     */
+    > .o-layout__item {
+      display: flex;
+    }
+  }
+
+  /*
+   * Centre the items in the row. Only visible when their widths add up to
+   * less than 100%.
+   *
+   *   <div class="o-layout o-layout--center">
+   *     <div class="o-layout__item u-width-1/4@tablet">lorem50</div>
+   *     <div class="o-layout__item u-width-1/4@tablet">lorem50</div>
+   *   </div>
+   *
+   */
+  .o-layout--center {
+    justify-content: center;
+  }
+
+  /*
+   * Push the items to the start or end of the row: left or right in
+   * left-to-right text, flipped in right-to-left. Like `--center`, only
+   * visible when the items don't fill the row. They use `start` and `end`,
+   * not `flex-start` and `flex-end`, so `--reverse` doesn't swap the sides.
+   *
+   *   <div class="o-layout o-layout--end">
+   *     <div class="o-layout__item u-width-1/4@tablet">lorem50</div>
+   *     <div class="o-layout__item u-width-1/4@tablet">lorem50</div>
+   *   </div>
+   *
+   */
+  .o-layout--start {
+    justify-content: start;
+  }
+
+  .o-layout--end {
+    justify-content: end;
+  }
+
+  /*
+   * Show the items in the opposite order to the HTML.
+   *
+   * WARNING: only the visual order changes. Screen readers and the Tab key
+   * still follow the HTML order. Use it only when either order makes sense,
+   * such as an image and text swapping sides, never for steps or rows of links.
+   *
+   *   <div class="o-layout o-layout--reverse">
+   *     <div class="o-layout__item u-width-1/2@tablet">text</div>
+   *     <div class="o-layout__item u-width-1/2@tablet">image</div>
+   *   </div>
+   *
+   */
+  .o-layout--reverse {
+    flex-direction: row-reverse;
+  }
+}

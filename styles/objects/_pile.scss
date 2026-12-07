@@ -1,0 +1,32 @@
+/* #PILE */
+
+$pile-properties: (justify, align);
+
+@each $name in $pile-properties {
+  @property --pile-#{$name} {
+    syntax: "*";
+    inherits: false;
+  }
+}
+
+/*
+ * Children stacked in one cell, centred. Set `--pile-justify` (inline axis)
+ * and `--pile-align` (block axis) on the pile to any `justify-items` and
+ * `align-items` value. They don't inherit, so a pile inside another keeps
+ * its own.
+ *
+ *   <div class="o-pile" style="--pile-align: end;">
+ */
+
+@layer objects {
+  .o-pile {
+    display: grid;
+    grid-template-areas: "pile";
+    align-items: var(--pile-align, center);
+    justify-items: var(--pile-justify, center);
+
+    > * {
+      grid-area: pile;
+    }
+  }
+}

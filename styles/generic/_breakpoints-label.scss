@@ -1,0 +1,29 @@
+/* #BREAKPOINTS LABEL */
+
+/* While you build the site, a small label in the top right corner shows the
+ * breakpoint the page is at, such as `tablet ≥ 600px (37.5em)`. It shows
+ * when `$env` in `settings/_config.scss` is "dev" only, which is the default.
+ *
+ * To label only some breakpoints, list them in your settings, in any order:
+ *
+ *   @use "@pixelattack/astro-styles/styles/settings" with (
+ *     $show-breakpoints: (tablet, desktop)
+ *   );
+ */
+
+@use "sass:list";
+@use "sass:map";
+@use "../settings/config";
+@use "../tools/mq";
+
+@if config.$env == "dev" {
+  $names: ();
+
+  @each $name in map.keys(config.$breakpoints) {
+    @if list.index(config.$show-breakpoints, $name) {
+      $names: list.append($names, $name);
+    }
+  }
+
+  @include mq.show-breakpoints($names);
+}

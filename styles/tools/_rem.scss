@@ -1,0 +1,29 @@
+/* #REM */
+
+/* A tool for sizes you know in pixels.
+ *
+ *   .c-card {
+ *     max-inline-size: t.rem(480px);
+ *   }
+ *
+ * - It converts at 16px to 1rem.
+ * - It takes `px` or a unitless number.
+ * - Relative units, such as `em` or `%`, stop the build.
+ *
+ * `t.rem(480px)` and `t.rem(480)` both return `30rem`, a number, so
+ * `t.rem(24px) * 2` returns `3rem`.
+ */
+
+@use "sass:math";
+
+@function rem($value) {
+  @if not math.compatible($value, 1px) {
+    @error "rem() takes px or a unitless number, not `#{$value}`.";
+  }
+
+  @if math.is-unitless($value) {
+    $value: $value * 1px;
+  }
+
+  @return math.div($value, 16px) * 1rem;
+}

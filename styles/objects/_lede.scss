@@ -1,0 +1,12 @@
+/* #LEDE */
+
+@layer objects {
+  .o-lede {
+    max-inline-size: var(--lede-width, 55ch);
+    font-style: var(--lede-font-style, normal);
+    font-size: var(--lede-font-size, var(--font-size-content-xlarge));
+    line-height: var(--lede-line-height, var(--line-height-snug));
+    font-family: var(--lede-font-family, var(--font-family-primary));
+    text-wrap: var(--lede-text-wrap, balance);
+  }
+}

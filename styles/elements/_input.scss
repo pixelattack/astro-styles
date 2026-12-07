@@ -1,0 +1,94 @@
+/* #INPUT */
+
+@use "../tools" as t;
+
+@layer elements {
+  /*
+   * 1. Browsers give fields their own colors
+   * 2. The small size, but never under 16px: iOS zooms into smaller fields
+   *    when they take focus
+   */
+  input:where(
+    :not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="file"],
+      [type="color"],
+      [type="submit"],
+      [type="reset"],
+      [type="button"],
+      [type="image"],
+      [type="hidden"]
+    )
+  ),
+  textarea {
+    display: block;
+    appearance: none;
+    inline-size: 100%;
+    padding: t.space(xs);
+    border: var(--border-width-primary) solid var(--border-color-primary);
+    border-radius: var(--border-radius-primary);
+    outline-offset: 0;
+    background-color: var(--background-color-primary); /* 1 */
+    color: var(--foreground-color-primary); /* 1 */
+    font-size: max(1rem, var(--font-size-content-small)); /* 2 */
+
+    &:focus-visible {
+      border-color: transparent;
+    }
+
+    /* Firefox fades placeholders with `opacity`. */
+    &::placeholder {
+      color: var(--foreground-color-muted);
+      opacity: 1;
+    }
+
+    /*
+     * Chromium pads the date and time segments, which makes those fields 2px
+     * taller.
+     */
+    &::-webkit-datetime-edit-fields-wrapper {
+      padding: 0;
+    }
+
+    &:disabled {
+      opacity: var(--opacity-disabled);
+    }
+
+    /*
+     * Color is the only cue, so the project adds the error as text. Inside
+     * `:is()`, a browser without `:user-invalid` still matches `aria-invalid`.
+     */
+    &:is([aria-invalid="true"], :user-invalid) {
+      border-color: var(--border-color-error);
+      background-color: var(--background-color-error);
+
+      &:focus-visible {
+        border-color: transparent;
+      }
+    }
+
+    /*
+     * Forced colors: the page's own colors, not the browser's field colors.
+     * Invalid loses its colors, so its border gets wider. Disabled comes last,
+     * so it wins over invalid.
+     */
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+
+      &:is([aria-invalid="true"], :user-invalid) {
+        border-width: var(--border-width-xsmall);
+        border-color: CanvasText;
+        background-color: Canvas;
+      }
+
+      &:disabled {
+        border-color: GrayText;
+        color: GrayText;
+      }
+    }
+  }
+}

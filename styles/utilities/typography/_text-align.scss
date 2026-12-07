@@ -1,0 +1,19 @@
+/* #TEXT ALIGN */
+
+@use "../shared";
+
+$text-align: (
+  "properties": (
+    "-text": text-align,
+  ),
+  "values": (
+    "-start": start,
+    "-end": end,
+    "-center": center,
+    "-justify": justify,
+  ),
+) !default;
+
+@layer utilities {
+  @include shared.generic-utility-classes($text-align);
+}

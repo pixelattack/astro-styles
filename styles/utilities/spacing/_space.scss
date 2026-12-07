@@ -1,0 +1,30 @@
+/* #SPACE */
+
+@use "sass:map";
+@use "../../tools/" as t;
+@use "../shared";
+
+/* Space each child from the one before it, such as `.u-space-block-m`. */
+
+/* Set to `false` to drop the classes for Utopia's `customSizes`. */
+$space-custom-sizes: true !default;
+
+$space: (
+  "properties": (
+    "-space": margin,
+  ),
+  "directions": (
+    "-inline": "-inline-start",
+    "-block": "-block-start",
+  ),
+  "values": map.merge(
+      (
+        "-none": 0,
+      ),
+      t.space-values($space-custom-sizes)
+    ),
+) !default;
+
+@layer utilities {
+  @include shared.generic-utility-classes($space, $selector: "> * + *");
+}

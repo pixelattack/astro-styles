@@ -1,0 +1,94 @@
+/* #RADIO */
+
+@layer elements {
+  /* The input is inside its label, so the gap between them is clickable too. */
+
+  /*
+   * 1. Turns off browser's built-in drawing
+   * 2. Makes the input the reference box for its own mark
+   * 3. Stops a long label from squeezing the input (label rule is display: inline-flex)
+   * 4. Remove browser's built-in margin. Label gap adds the gap.
+   * 5. Colors the mark
+   * 6. Generates the pseudo-element; without it nothing renders
+   * 7. Passes WCAG: disabled controls are exempt from the contrast minimums
+   * 8. The reset's `:disabled` doesn't match the label
+   * 9. The label already fades its input; don't fade it twice
+   * 10. Enabled only: any cursor here beats the reset's `:disabled`, a lower layer
+   */
+
+  input:where([type="radio"]) {
+    appearance: none; /* 1 */
+    position: relative; /* 2 */
+    flex-shrink: 0; /* 3 */
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0; /* 4 */
+    border: var(--border-width-primary) solid var(--border-color-primary);
+    border-radius: 50%;
+    outline-offset: 0;
+    background-color: var(--background-color-primary);
+
+    &:checked::after {
+      position: absolute; /* 2 */
+      inset: 0.125rem;
+      border-radius: 50%;
+      background-color: var(--background-color-interactive); /* 5 */
+      content: ""; /* 6 */
+    }
+
+    /*
+     * Forced colors paint backgrounds in the page color, which would hide the
+     * dot, so it's drawn in the text color. System colors are never replaced,
+     * so nothing opts out.
+     */
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      background-color: Canvas;
+
+      &:checked::after {
+        background-color: CanvasText;
+      }
+
+      &:disabled {
+        border-color: GrayText;
+      }
+
+      &:disabled::after {
+        background-color: GrayText;
+      }
+    }
+
+    &:enabled {
+      cursor: pointer; /* 10 */
+    }
+
+    &:disabled {
+      opacity: var(--opacity-disabled); /* 7 */
+    }
+
+    &:focus-visible {
+      border-color: transparent;
+    }
+  }
+
+  label:where(:has(> input[type="radio"])) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch; /* 4 */
+    font-size: var(--font-size-content-small);
+    cursor: pointer;
+  }
+
+  label:where(:has(> input[type="radio"]:disabled)) {
+    cursor: not-allowed; /* 8 */
+    opacity: var(--opacity-disabled);
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+
+  label > input:where([type="radio"]):disabled {
+    opacity: 1; /* 9 */
+  }
+}

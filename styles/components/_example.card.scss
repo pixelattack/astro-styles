@@ -1,0 +1,58 @@
+/* #CARD */
+
+@use "../tools" as t;
+
+@layer components {
+  .c-card {
+    --flow-space: #{t.space(s-m)};
+    --card-padding: #{t.space(s-m)};
+    --card-border-color: var(--border-color-muted);
+    --card-background-color: transparent;
+    --card-foreground-color: var(--foreground-color-primary);
+    padding: var(--card-padding);
+    border-width: var(--border-width-primary);
+    border-style: var(--border-style-primary);
+    border-radius: var(--border-radius-primary);
+    border-color: var(--card-border-color);
+    background-color: var(--card-background-color);
+    color: var(--card-foreground-color);
+
+    & a {
+      display: inline-block;
+      font-size: var(--font-size-content-small);
+    }
+  }
+
+  .c-card--highlight {
+    --card-background-color: var(--color-accent-080);
+    --card-foreground-color: var(--color-dominant-010);
+    --card-border-color: transparent;
+    @media (forced-colors: none) {
+      color-scheme: light;
+    }
+
+    & a {
+      color: var(--color-dominant-010);
+    }
+  }
+
+  .c-card--small {
+    --flow-space: #{t.space(xs-s)};
+    --card-padding: #{t.space(xs-s)};
+  }
+
+  .c-card--large {
+    --flow-space: #{t.space(m-l)};
+    --card-padding: #{t.space(m-l)};
+  }
+
+  .c-card__header {
+    color: inherit;
+    font-size: var(--font-size-heading-five);
+    line-height: var(--line-height-snug);
+  }
+
+  .c-card__body {
+    font-size: var(--font-size-content-small);
+  }
+}

@@ -1,0 +1,137 @@
+/* #GRID */
+
+@use "sass:map";
+@use "../settings/config";
+@use "../tools" as t;
+
+/*
+ * A page-wide grid whose children pick how wide they are by name. Each zone
+ * holds all the zones inside it, and all of them are centred:
+ *
+ *   full > edge > extra-wide > wide > content > narrow
+ *
+ * `edge` stays one gutter in from the window's edges at every width.
+ * `extra-wide` matches it until it reaches its width in the `$grid` map, then
+ * stops growing and centres.
+ *
+ * Children sit in `content` unless they ask for another zone:
+ *
+ *   <main class="o-grid">
+ *     <p>Content column</p>
+ *     <p class="o-grid__narrow">Narrower text column</p>
+ *     <figure class="o-grid__wide"></figure>
+ *     <section class="o-grid__full"></section>
+ *   </main>
+ *
+ * Only direct children can pick a zone. A wrapper in between puts its own
+ * children back in the wrapper's zone. The exception is `o-grid__full`,
+ * a band that shares the grid's columns, so its children can pick a zone
+ * too. A child without a zone class fills the whole band, the way it would
+ * fill any other zone:
+ *
+ *   <section class="o-grid__full">
+ *     <h2 class="o-grid__content">Lined up with the page's content</h2>
+ *     <img class="o-grid__wide" />
+ *   </section>
+ *
+ * The zones are worked out from `--grid-narrow-max`, `--grid-content-max`,
+ * `--grid-wide-max` and `--grid-gutter`. Set them on the grid or anything
+ * above it. Their defaults are `$grid` in the config.
+ */
+
+/*
+ * The zones' widths and the gutter. All but `extra-wide` are read with a
+ * fallback and never declared, so a value set above the grid still reaches
+ * it. `extra-wide` comes from the config only. By default that's `max` in the
+ * `$viewport` map, so type, space, the `wide` breakpoint and this zone all
+ * follow one number.
+ */
+$narrow-max: var(--grid-narrow-max, t.rem(map.get(config.$grid, narrow)));
+$content-max: var(--grid-content-max, t.rem(map.get(config.$grid, content)));
+$wide-max: var(--grid-wide-max, t.rem(map.get(config.$grid, wide)));
+$extra-wide-max: t.rem(map.get(config.$grid, extra-wide));
+$gutter: var(--grid-gutter, t.space(map.get(config.$grid, gutter)));
+
+/*
+ * How much each zone adds on each side of the one inside it: half the
+ * difference between their widths.
+ */
+$content-side: calc((#{$content-max} - #{$narrow-max}) / 2);
+$wide-side: calc((#{$wide-max} - #{$content-max}) / 2);
+$extra-wide-side: calc((#{$extra-wide-max} - #{$wide-max}) / 2);
+
+@layer objects {
+  /*
+   * 1. The page gutters are always exactly one gutter wide, so `edge` sits
+   *    that far in from the window's edges.
+   * 2. The `1fr` tracks take whatever space is left, which centres the zones
+   *    inside `edge`. Their minimum is 0, not `auto`, so wide content can't
+   *    stretch them.
+   * 3. A zone's sides shrink to 0 when there's no room.
+   * 4. The centre column gives way on small screens, so the columns add up to
+   *    the window.
+   */
+
+  /* prettier-ignore */
+  .o-grid {
+    display: grid;
+    grid-template-columns:
+      [full-start] #{$gutter} /* 1 */
+      [edge-start] minmax(0, 1fr) /* 2 */
+      [extra-wide-start] minmax(0, #{$extra-wide-side}) /* 3 */
+      [wide-start] minmax(0, #{$wide-side}) /* 3 */
+      [content-start] minmax(0, #{$content-side}) /* 3 */
+      [narrow-start] min(100% - 2 * #{$gutter}, #{$narrow-max}) /* 4 */
+      [narrow-end] minmax(0, #{$content-side}) /* 3 */
+      [content-end] minmax(0, #{$wide-side}) /* 3 */
+      [wide-end] minmax(0, #{$extra-wide-side}) /* 3 */
+      [extra-wide-end] minmax(0, 1fr) /* 2 */
+      [edge-end] #{$gutter} /* 1 */
+      [full-end];
+  }
+
+  /*
+   * Put the grid's own children in `content`.
+   */
+  .o-grid > * {
+    grid-column: content;
+  }
+
+  /*
+   * A band uses the page grid's columns as its own, so its children line up
+   * with the page's and can pick a zone too.
+   *
+   * Its `grid-column: full` is set further down with the other zones.
+   */
+  .o-grid__full {
+    display: grid;
+    grid-template-columns: subgrid;
+    > * {
+      grid-column: full;
+    }
+  }
+
+  .o-grid__narrow {
+    grid-column: narrow;
+  }
+
+  .o-grid__content {
+    grid-column: content;
+  }
+
+  .o-grid__wide {
+    grid-column: wide;
+  }
+
+  .o-grid__extra-wide {
+    grid-column: extra-wide;
+  }
+
+  .o-grid__edge {
+    grid-column: edge;
+  }
+
+  .o-grid__full {
+    grid-column: full;
+  }
+}

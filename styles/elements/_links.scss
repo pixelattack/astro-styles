@@ -1,0 +1,18 @@
+/* #LINKS */
+
+@layer elements {
+  a {
+    color: var(--foreground-color-interactive);
+    text-decoration-line: var(--text-decoration-line-primary);
+    text-decoration-style: var(--text-decoration-style-primary);
+    text-decoration-color: var(--text-decoration-color-primary);
+    text-decoration-thickness: var(--text-decoration-thickness-primary);
+    text-underline-offset: var(--text-underline-offset-small);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--foreground-color-interactive-engaged);
+      text-decoration: none;
+    }
+  }
+}

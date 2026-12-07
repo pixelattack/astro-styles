@@ -1,0 +1,266 @@
+/* #RESET */
+
+@layer generic {
+  /* Include padding and border in an element's width and height. */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /*
+   * 1. Stop mobile browsers enlarging text in landscape.
+   *    See https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/
+   * 2. Always reserve the scrollbar's space, so pages don't shift sideways.
+   * 3. Let sizes animate to and from keywords such as `auto`.
+   */
+  html {
+    -webkit-text-size-adjust: none; /* 1 */
+    -moz-text-size-adjust: none; /* 1 */
+    text-size-adjust: none; /* 1 */
+    scrollbar-gutter: stable; /* 2 */
+
+    @media (prefers-reduced-motion: no-preference) {
+      interpolate-size: allow-keywords; /* 3 */
+    }
+  }
+
+  /*
+   * Smooth-scroll to in-page targets. `:has(:target)` rather than `html` keeps
+   * other scrolling, like find-in-page, instant until the page has a target.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    :has(:target) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /*
+   * 1. Remove the default page margin.
+   * 2. Render text on macOS at a weight closer to other systems.
+   *    See https://dbushell.com/2024/11/05/webkit-font-smoothing/
+   * 3. Break long words and URLs that would overflow, in every element.
+   */
+  body {
+    margin: 0; /* 1 */
+    -webkit-font-smoothing: antialiased; /* 2 */
+    -moz-osx-font-smoothing: grayscale; /* 2 */
+    overflow-wrap: break-word; /* 3 */
+  }
+
+  /* No margins. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  blockquote,
+  p,
+  pre,
+  dl,
+  dd,
+  ol,
+  ul,
+  menu,
+  figure,
+  hr {
+    margin: 0;
+  }
+
+  /* Avoid very short last lines. The longhand keeps an inherited `nowrap`. */
+  p,
+  li,
+  figcaption {
+    text-wrap-style: pretty;
+  }
+
+  /* Scroll code blocks whose lines are wider than their container. */
+  pre {
+    overflow-x: auto;
+  }
+
+  /*
+   * Underline abbreviations that have a title, older Safari included.
+   * See https://adrianroselli.com/2024/01/using-abbr-element-with-title-attribute.html
+   */
+  abbr[title] {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    cursor: help;
+  }
+
+  /* Stop superscripts and subscripts from making their line taller. */
+  sub,
+  sup {
+    line-height: 0;
+  }
+
+  /*
+   * Use the user's highlight colours for `mark` in forced colours mode.
+   * See https://adrianroselli.com/2017/12/tweaking-text-level-styles.html#MarkWHCM
+   */
+  @media (forced-colors: active) {
+    mark {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  /* Keep embedded content inside its container. */
+  audio,
+  canvas,
+  iframe,
+  img,
+  svg,
+  video {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+  }
+
+  /* Remove the gap that inline media leave below them for descenders. */
+  canvas,
+  img,
+  video {
+    display: block;
+  }
+
+  /* Keep an image's shape when CSS changes only its width. */
+  img {
+    height: auto;
+  }
+
+  /* Remove the default iframe border. */
+  iframe {
+    border: none;
+  }
+
+  /* Use the page's font family, size and line-height in form controls. */
+  button,
+  input,
+  select,
+  textarea {
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    font-family: inherit;
+  }
+
+  /*
+   * 1. Resize in the block direction only.
+   * 2. Give textareas without `rows` a usable height.
+   */
+  textarea {
+    resize: block; /* 1 */
+
+    &:not([rows]) {
+      min-block-size: 10em; /* 2 */
+    }
+  }
+
+  /*
+   * Stop wide content from stretching fieldsets.
+   * See https://github.com/twbs/bootstrap/issues/12359
+   */
+  fieldset {
+    min-inline-size: 0;
+  }
+
+  /* Remove the rounded search field look on macOS and iOS. */
+  [type="search"] {
+    -webkit-appearance: textfield;
+  }
+
+  /* On iOS, give search fields a border and the page background back. */
+  @supports (-webkit-touch-callout: none) {
+    [type="search"] {
+      border: 1px solid -apple-system-secondary-label;
+      background-color: canvas;
+    }
+  }
+
+  /*
+   * Keep phone numbers, URLs, emails and numbers left-to-right on RTL pages.
+   * Placeholders still follow the page direction.
+   * See https://rtlstyling.com/posts/rtl-styling#form-inputs
+   */
+  input:where([type="tel"], [type="url"], [type="email"], [type="number"]):not(
+      :placeholder-shown
+    ) {
+    direction: ltr;
+  }
+
+  /* Give every focused element the same outline, with a gap around it. */
+  :focus-visible {
+    outline: var(--outline-width-primary) var(--outline-style-primary)
+      var(--outline-color-primary);
+    outline-offset: var(--outline-offset-primary);
+  }
+
+  /* Show that disabled controls can't be used. */
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  /* Show the arrow cursor over the whole summary, not the text cursor. */
+  summary {
+    cursor: default;
+  }
+
+  /* Darken the page behind modal dialogs. */
+  dialog::backdrop {
+    background: oklch(from var(--black) l c h / 0.5);
+  }
+
+  /* Set the fade duration for dialogs and popovers. */
+  dialog,
+  [popover] {
+    --_fade-duration: var(--motion-duration-primary);
+  }
+
+  /*
+   * Skip the fade-out where `overlay` isn't supported: there, a closing dialog
+   * or popover leaves the top layer before it has faded.
+   */
+  @supports not (overlay: auto) {
+    dialog:not([open]),
+    [popover]:not(:popover-open) {
+      --_fade-duration: 0s;
+    }
+  }
+
+  /* Fade dialogs, popovers and backdrops out before hiding them. */
+  dialog,
+  [popover],
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--_fade-duration) var(--motion-timing-function-primary),
+      display var(--_fade-duration) allow-discrete,
+      overlay var(--_fade-duration) allow-discrete;
+  }
+
+  /* Show them when open. */
+  dialog[open],
+  :popover-open,
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  /* Start the fade-in from transparent. */
+  @starting-style {
+    dialog[open],
+    :popover-open,
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /*
+   * Stop later layers from showing `[hidden]` elements, since `!important` in
+   * the first layer wins. `until-found` is left to the browser.
+   */
+  [hidden]:not([hidden="until-found" i]) {
+    display: none !important;
+  }
+}

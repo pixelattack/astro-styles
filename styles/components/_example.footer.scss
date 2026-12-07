@@ -1,0 +1,20 @@
+/* #FOOTER */
+
+@use "../tools" as t;
+
+@layer components {
+  .c-footer {
+    --footer-background-color: var(--background-color-complementary);
+    --footer-foreground-color: var(--foreground-color-primary);
+    padding: t.space(s);
+    background-color: var(--footer-background-color);
+    color: var(--footer-foreground-color);
+    font-size: var(--font-size-content-xsmall);
+    text-align: center;
+  }
+
+  .c-footer--accent {
+    --footer-background-color: var(--color-accent-010);
+    --footer-foreground-color: var(--color-accent-100);
+  }
+}

@@ -1,0 +1,10 @@
+/* #HR */
+
+@layer elements {
+  /* One line, in place of the browser's two-tone inset border. */
+  hr {
+    border: none;
+    border-block-start: var(--border-width-primary) var(--border-style-primary)
+      var(--border-color-muted);
+  }
+}

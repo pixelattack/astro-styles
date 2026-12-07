@@ -1,0 +1,45 @@
+/* #BADGE */
+
+@use "../tools" as t;
+
+@layer components {
+  .c-badge {
+    --badge-background-color: var(--background-color-complementary);
+    --badge-foreground-color: var(--foreground-color-primary);
+    --badge-border-color: var(--border-color-primary);
+    display: inline-block;
+    padding: t.space(2xs) t.space(xs);
+    border-width: var(--border-width-primary);
+    border-style: var(--border-style-primary);
+    border-radius: var(--border-radius-primary);
+    border-color: var(--badge-border-color);
+    background-color: var(--badge-background-color);
+    color: var(--badge-foreground-color);
+    font-size: var(--font-size-content-xsmall);
+    font-family: var(--font-family-monospace);
+  }
+
+  .c-badge--warning {
+    --badge-background-color: var(--background-color-warning);
+    --badge-border-color: var(--border-color-warning);
+    --badge-foreground-color: var(--foreground-color-warning);
+  }
+
+  .c-badge--error {
+    --badge-background-color: var(--background-color-error);
+    --badge-border-color: var(--border-color-error);
+    --badge-foreground-color: var(--foreground-color-error);
+  }
+
+  .c-badge--success {
+    --badge-background-color: var(--background-color-success);
+    --badge-border-color: var(--border-color-success);
+    --badge-foreground-color: var(--foreground-color-success);
+  }
+
+  .c-badge--info {
+    --badge-background-color: var(--background-color-info);
+    --badge-border-color: var(--border-color-info);
+    --badge-foreground-color: var(--foreground-color-info);
+  }
+}

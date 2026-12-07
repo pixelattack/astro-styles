@@ -1,0 +1,36 @@
+/* #UTOPIA CONFIG */
+
+/* The scales from `_config.scss` in the shape Utopia reads.
+ *
+ * - Each adds the Utopia keys the framework relies on, such as the token
+ *   prefixes. A project can't change them.
+ * - They live here, not in their callers, so the tokens and `t.space()` read
+ *   the same scale, and projects can read both through `settings`.
+ */
+
+@use "sass:map";
+@use "./config";
+
+/* `$space-scale` in the shape Utopia reads. */
+$space-scale-config: map.merge(
+  config.$space-scale,
+  (
+    "minWidth": map.get(config.$viewport, min),
+    "maxWidth": map.get(config.$viewport, max),
+    "prefix": "space-",
+    "relativeTo": "viewport-width",
+  )
+);
+
+/* `$type-scale` in the shape Utopia reads. */
+$type-scale-config: map.merge(
+  config.$type-scale,
+  (
+    "minWidth": map.get(config.$viewport, min),
+    "maxWidth": map.get(config.$viewport, max),
+    "positiveSteps": 5,
+    "negativeSteps": 2,
+    "prefix": "step-",
+    "relativeTo": "viewport-width",
+  )
+);

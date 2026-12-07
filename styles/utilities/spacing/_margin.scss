@@ -1,0 +1,34 @@
+/* #MARGIN */
+
+@use "sass:map";
+@use "../../tools/" as t;
+@use "../shared";
+
+/* Set to `false` to drop the classes for Utopia's `customSizes`. */
+$margin-custom-sizes: true !default;
+
+$margin: (
+  "properties": (
+    "-margin": margin,
+  ),
+  "directions": (
+    null: null,
+    "-inline": "-inline-start" "-inline-end",
+    "-block": "-block-start" "-block-end",
+    "-block-start": "-block-start",
+    "-inline-end": "-inline-end",
+    "-block-end": "-block-end",
+    "-inline-start": "-inline-start",
+  ),
+  "values": map.merge(
+      (
+        "-none": 0,
+        "-auto": auto,
+      ),
+      t.space-values($margin-custom-sizes)
+    ),
+) !default;
+
+@layer utilities {
+  @include shared.generic-utility-classes($margin);
+}

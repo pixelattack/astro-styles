@@ -1,0 +1,99 @@
+/* #SHARED */
+
+/* What utility files share, the framework's and a project's: the mixins
+ * that print their classes, and what those mixins use.
+ */
+
+@use "sass:map";
+@use "sass:meta";
+@use "sass:string";
+@use "../settings/config";
+@use "../tools" as t;
+
+/* One class, `.u<property><direction><value>`, for every combination of a
+ * map's `properties`, `directions` and `values`, with any `/` escaped:
+ *
+ *   @include shared.generic-utility-classes($padding);
+ *
+ * prints `.u-padding-block-s` and so on, then the same classes per
+ * breakpoint, such as `.u-padding-block-s@tablet`.
+ */
+@mixin generic-utility-classes(
+  $map,
+  $selector: null,
+  $properties: "properties",
+  $directions: "directions",
+  $values: "values"
+) {
+  @include responsive using ($breakpoint) {
+    @include -generic(
+      $map,
+      $breakpoint,
+      $selector,
+      $properties,
+      $directions,
+      $values
+    );
+  }
+}
+
+@mixin -generic(
+  $map,
+  $breakpoint,
+  $selector,
+  $properties,
+  $directions,
+  $values
+) {
+  @each $property-namespace, $property in map.get($map, $properties) {
+    @each $direction-namespace, $direction-rules in map.get($map, $directions) {
+      @each $value-namespace, $value in map.get($map, $values) {
+        $class: escape(
+          u#{$property-namespace}#{$direction-namespace}#{$value-namespace}#{$breakpoint}
+        );
+
+        .#{$class} #{$selector} {
+          @each $direction in $direction-rules {
+            #{$property}#{$direction}: #{$value};
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Prints its content once, then once per breakpoint inside `mq()` with the
+ * `@<breakpoint>` suffix, unless `$responsive-classes` is false:
+ *
+ *   @include shared.responsive using ($breakpoint) {
+ *     @include -offsets($breakpoint);
+ *   }
+ */
+@mixin responsive {
+  @content (null);
+
+  @if config.$responsive-classes {
+    @each $name, $width in config.$breakpoints {
+      @include t.mq($from: $name) {
+        @content (\@#{$name});
+      }
+    }
+  }
+}
+
+/* Escapes each `/` in a class name, such as `1/2` → `1\/2`. Anything but a
+ * string stops the build. */
+@function escape($name) {
+  @if meta.type-of($name) != "string" {
+    @error "escape() takes a string, such as \"16/9\", not `#{meta.inspect($name)}`.";
+  }
+
+  $index: string.index($name, "/");
+
+  @if not $index {
+    @return $name;
+  }
+
+  @return string.slice($name, 1, $index - 1) + "\\/" +
+    escape(string.slice($name, $index + 1));
+}

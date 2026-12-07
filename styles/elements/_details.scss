@@ -1,0 +1,67 @@
+/* #DETAILS */
+
+@use "../tools" as t;
+
+@layer elements {
+  details {
+    padding-bottom: t.space(xs-s);
+    border-bottom: var(--border-width-primary) var(--border-style-primary)
+      var(--border-color-muted);
+  }
+  /*
+   * 1. Drop the browser's triangle for the chevron below.
+   * 2. Older WebKit draws its triangle here and ignores `list-style`.
+   */
+  summary {
+    display: flex;
+    align-items: center;
+    gap: t.space(xs);
+    color: var(--foreground-color-interactive);
+    list-style: none; /* 1 */
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--foreground-color-interactive-engaged);
+    }
+
+    &::-webkit-details-marker {
+      display: none; /* 2 */
+    }
+
+    /*
+     * 1. The icon points down, the open state. Closed turns it to the inline
+     *    end.
+     * 2. A mask, so the chevron takes the text color.
+     */
+    &::before {
+      display: inline-block;
+      inline-size: 0.75em;
+      block-size: 0.75em;
+      rotate: -90deg; /* 1 */
+      background-color: currentColor; /* 2 */
+      content: "";
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E")
+        no-repeat center / contain; /* 2 */
+    }
+
+    &:dir(rtl)::before {
+      rotate: 90deg;
+    }
+
+    details[open] > &::before {
+      rotate: 0deg;
+    }
+
+    /*
+     * Forced colors paint backgrounds in the page color, which would hide the
+     * chevron, so it's drawn in the text color. System colors are never
+     * replaced, so nothing opts out.
+     */
+    @media (forced-colors: active) {
+      &::before {
+        background-color: CanvasText;
+      }
+    }
+  }
+}

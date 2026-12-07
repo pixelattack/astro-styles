@@ -1,0 +1,51 @@
+/* #TABLES */
+
+@use "../tools" as t;
+
+@layer elements {
+  /*
+   * 1. Fill the container; wider content still grows past it.
+   * 2. Draw one border between neighbouring cells, not two.
+   * 3. Line digits up in columns and tell 0 from O.
+   */
+  table {
+    width: 100%; /* 1 */
+    border-collapse: collapse; /* 2 */
+    font-variant-numeric: tabular-nums lining-nums slashed-zero; /* 3 */
+  }
+
+  table,
+  th,
+  td {
+    border: var(--border-width-primary) solid var(--border-color-muted);
+  }
+
+  th,
+  td {
+    padding: t.space(xs);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  th {
+    color: var(--foreground-color-muted);
+    font-weight: var(--font-weight-highlight);
+    font-size: var(--font-size-content-small);
+    text-transform: uppercase;
+  }
+
+  caption {
+    padding-block-end: t.space(s);
+    color: var(--foreground-color-muted);
+    text-align: start;
+  }
+
+  thead,
+  tfoot {
+    background-color: var(--background-color-complementary);
+  }
+
+  tfoot :where(td) {
+    font-weight: var(--font-weight-highlight);
+  }
+}

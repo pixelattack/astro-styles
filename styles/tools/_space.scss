@@ -1,0 +1,67 @@
+/* #SPACE */
+
+/* A tool for spacing things out: margins, paddings, gaps. Instead of a
+ * one-off value, pick a size from the space scale, so the spacing stays
+ * consistent across the site:
+ *
+ *   .c-card {
+ *     padding: t.space(s-m);
+ *     gap: t.space(xs);
+ *   }
+ *
+ * A size is a step of `$space-scale`, such as `xs`, or a pair, such as
+ * `s-m`, that grows from one step to the next. A size the scale doesn't
+ * have stops the build, and the error lists the ones it has. A mistyped
+ * `var()` would fail silently instead.
+ *
+ * `t.space(s-m)` returns `var(--space-s-m)`.
+ *
+ * In a custom property, interpolate the call: Sass prints
+ * `--card-gap: t.space(xs)` as written, with no error.
+ */
+
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "utopia-core-scss/src/utopia";
+@use "../settings/utopia-config";
+
+$_prefix: map.get(utopia-config.$space-scale-config, "prefix");
+$_scale: utopia.calculateSpaceScale(utopia-config.$space-scale-config);
+$_names: ();
+
+@each $group in ("sizes", "oneUpPairs", "customPairs") {
+  @each $size in map.get($_scale, $group) {
+    $_names: list.append($_names, map.get($size, "label"), $separator: comma);
+  }
+}
+
+@function space($name) {
+  @if not list.index($_names, "#{$name}") {
+    @error "Unknown space size `#{$name}`. Sizes: #{$_names}.";
+  }
+
+  @return var(--#{$_prefix}#{$name});
+}
+
+/* The tokens as `values` for `generic-utility-classes`, custom pairs unless
+ * `$custom` is false, such as `-s: var(--space-s)`. */
+@function space-values($custom: true) {
+  @if meta.type-of($custom) != "bool" {
+    @error "space-values() takes true or false, not `#{meta.inspect($custom)}`.";
+  }
+
+  $sizes: list.join(map.get($_scale, "sizes"), map.get($_scale, "oneUpPairs"));
+  $values: ();
+
+  @if $custom {
+    $sizes: list.join($sizes, map.get($_scale, "customPairs"));
+  }
+
+  @each $size in $sizes {
+    $label: map.get($size, "label");
+    $values: map.set($values, "-#{$label}", var(--#{$_prefix}#{$label}));
+  }
+
+  @return $values;
+}
