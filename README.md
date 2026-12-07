@@ -287,7 +287,6 @@ An `astro.config.mjs` with project settings, PurgeCSS, sourcemaps, short paths, 
 import icon from "astro-icon";
 import purgecss from "astro-purgecss";
 import { defineConfig, fontProviders } from "astro/config";
-import { fileURLToPath } from "node:url";
 
 // https://astro.build/config
 export default defineConfig({
@@ -312,9 +311,7 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        "project-settings": fileURLToPath(
-          new URL("./src/styles/_settings.scss", import.meta.url),
-        ),
+        "project-settings": "/src/styles/_settings.scss",
       },
     },
     dev: {

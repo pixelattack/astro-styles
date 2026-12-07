@@ -35,19 +35,16 @@ Your own values go in `src/styles/_settings.scss`, in a `with` on the framework'
 );
 ```
 
-Load it in `astro.config.mjs`. Vite then puts it in front of every Sass file it compiles: `main.scss` and each `<style lang="scss">` block. The alias keeps the file's path out of Sass, which reads a Windows `\` as an escape.
+Load it in `astro.config.mjs`. Vite then puts it in front of every Sass file it compiles: `main.scss` and each `<style lang="scss">` block. The alias's leading `/` is the project root.
 
 ```js
 import { defineConfig } from "astro/config";
-import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        "project-settings": fileURLToPath(
-          new URL("./src/styles/_settings.scss", import.meta.url),
-        ),
+        "project-settings": "/src/styles/_settings.scss",
       },
     },
     css: {
