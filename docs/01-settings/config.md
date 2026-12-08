@@ -160,7 +160,33 @@ Three places read the space scale, so a change reaches all of them:
 
 ### `$theme`
 
-The ladder the accent aliases read: `red`, `bronze`, `green`, `teal`, `sky`, `blue`, `indigo`, `purple`, `magenta`, or one you add to the primitives. `generic/_colors.scss` points `--color-accent-010` to `-110` at it, and everything that reads the accent follows.
+The ladder the accent aliases read: `red`, `bronze`, `green`, `teal`, `sky`, `blue`, `indigo`, `purple`, `magenta`, or a project ladder. `generic/_colors.scss` points `--color-accent-010` to `-110` at it, and everything that reads the accent follows.
+
+A project ladder is all 11 steps, `--<name>-010` to `--<name>-110`, in the [project tokens](../../README.md#project-tokens), each at the shipped ladders' contrast for that step. Dark mode follows.
+
+```scss
+/* src/styles/_settings.scss */
+@use "@pixelattack/astro-styles/styles/settings" with (
+  $theme: rust
+);
+```
+
+```scss
+/* src/styles/main.scss, at the end */
+:root {
+  --rust-010: oklch(96.47% 0.0121 45);
+  --rust-020: oklch(90.59% 0.0428 45);
+  --rust-030: oklch(84.02% 0.0831 45);
+  --rust-040: oklch(76.32% 0.1339 45);
+  --rust-050: oklch(66.69% 0.1711 45);
+  --rust-060: oklch(57.2% 0.1464 45);
+  --rust-070: oklch(49.09% 0.1267 45);
+  --rust-080: oklch(41.32% 0.106 45);
+  --rust-090: oklch(34% 0.0815 45);
+  --rust-100: oklch(27.41% 0.0535 45);
+  --rust-110: oklch(20.32% 0.0397 45);
+}
+```
 
 A misspelt name doesn't stop the build. The accent aliases then point at custom properties that don't exist, so accent backgrounds turn transparent and accent text takes its parent's color.
 

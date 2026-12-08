@@ -86,6 +86,7 @@ export default defineConfig({
 Change tokens in a plain `:root` at the end of `main.scss`. CSS outside a layer beats every framework layer.
 
 - Add primitives, alias roles and semantic tokens, or point a framework semantic token at another alias.
+- Add your own ladder for the accent color. See [`$theme`](https://github.com/pixelattack/astro-styles/blob/main/docs/01-settings/config.md#theme).
 - If you change `--opacity-disabled`, repeat its `@media (forced-colors: active)` block.
 
 > [!CAUTION]

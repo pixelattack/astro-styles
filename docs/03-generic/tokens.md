@@ -63,6 +63,7 @@ Nothing else needs one. Lengths, durations and weights already have rank names. 
 ## Re-theme and mode
 
 - **A re-theme** passes [`$theme`](../01-settings/config.md#theme) in the `with` in `_settings.scss`, the ladder the accent aliases read.
+- **A project ladder** is 11 primitives in the project tokens, each at the shipped ladders' contrast for that step, or the step-by-job rules break. See [`$theme`](../01-settings/config.md#theme).
 - **A project's own tokens** go in a plain `:root` at the end of `main.scss`, outside any layer, so they beat the framework's. See the [README](../../README.md#project-tokens).
 - **A mode** (light, dark) flips the aliases. Each one is `light-dark()` of its step and the mirror step: `010` ↔ `110`, `020` ↔ `100`, `060` stays, dominant `010` ↔ `020`. Semantic tokens and components use no `light-dark()`: write them for light and dark follows.
 - **A value that shouldn't mirror** names the alias whose flip lands on it: `light-dark(var(--color-accent-020), var(--color-accent-090))` stays light: step `020` in light, `030` in dark.
