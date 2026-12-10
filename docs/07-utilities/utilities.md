@@ -10,6 +10,7 @@ Single-purpose `.u-` classes, one file per utility in `utilities/`; a utility wi
 - [Add values to a utility](#add-values-to-a-utility)
 - [Rules](#rules)
 - [Measure](#measure)
+- [Hide](#hide)
 
 ## Shared mixins
 
@@ -95,3 +96,8 @@ Pass the utility's map in the `with` on `utilities` in `main.scss`. It replaces 
 
 - **`u-measure` caps the line length** at `--measure-primary`, 65ch by default. It sets `max-inline-size` only: centre it with `u-margin-inline-auto`.
 - **Change the width with the token**, on the element, a parent or `:root`: `--measure-primary: var(--measure-small)`.
+
+## Hide
+
+- **`u-hidden-visually` hides an element but keeps it for screen readers**, with the [`hidden-visually`](../02-tools/tools.md#hidden-visually) tool. It stays hidden on focus: for a skip link, use the tool behind `:not(:focus-within, :active)`. An element with its own styles uses the tool instead.
+- **`u-hidden` hides an element from everyone**, with `display: none !important`, so it beats unlayered styles.

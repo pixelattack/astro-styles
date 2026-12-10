@@ -81,7 +81,7 @@ Converts pixels to rem: `rem(24px)` and `rem(24)` → `1.5rem`. Returns a number
 
 ### `hidden-visually`
 
-Hides an element but keeps it for screen readers.
+Hides an element but keeps it for screen readers. An element with no styles of its own uses the class instead: [`u-hidden-visually`](../07-utilities/utilities.md#hide).
 
 ```scss
 .c-skip-link:not(:focus-within, :active) {
