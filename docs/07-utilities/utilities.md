@@ -1,6 +1,6 @@
 # Utilities
 
-Single-purpose `.u-` classes, one file and one map per utility in `utilities/`. Each class has a copy per breakpoint, such as `.u-padding-s@tablet`, unless [`$responsive-classes`](../01-settings/config.md#responsive-classes) is `false`.
+Single-purpose `.u-` classes, one file per utility in `utilities/`; a utility with several values keeps them in one map. Each class has a copy per breakpoint, such as `.u-padding-s@tablet`, unless [`$responsive-classes`](../01-settings/config.md#responsive-classes) is `false`. `u-measure` and the hide helpers have none.
 
 - [Shared mixins](#shared-mixins)
   - [`generic-utility-classes`](#generic-utility-classesmap-selector-)
@@ -9,6 +9,7 @@ Single-purpose `.u-` classes, one file and one map per utility in `utilities/`. 
 - [Add a utility](#add-a-utility)
 - [Add values to a utility](#add-values-to-a-utility)
 - [Rules](#rules)
+- [Measure](#measure)
 
 ## Shared mixins
 
@@ -89,3 +90,8 @@ Pass the utility's map in the `with` on `utilities` in `main.scss`. It replaces 
 
 - **Keep a utility's values in one map.** Two maps for one property break the breakpoint order.
 - **A new property gets its own file and map.**
+
+## Measure
+
+- **`u-measure` caps the line length** at `--measure-primary`, 65ch by default. It sets `max-inline-size` only: centre it with `u-margin-inline-auto`.
+- **Change the width with the token**, on the element, a parent or `:root`: `--measure-primary: var(--measure-small)`.

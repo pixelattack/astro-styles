@@ -6,6 +6,11 @@
   /* PRIMITIVES COLLECTION */
 
   :root {
+    /* Measures */
+    --measure-small: 45ch;
+    --measure-medium: 55ch;
+    --measure-large: 65ch;
+
     /* Spacings */
     @include utopia.generateSpaceScale(utopia-config.$space-scale-config);
 
@@ -151,6 +156,10 @@
   /* SEMANTIC COLLECTION */
 
   :root {
+    /* Measures */
+    --measure-primary: var(--measure-large);
+    --measure-complementary: var(--measure-medium);
+
     /* Border */
     --border-width-primary: var(--border-width-xxsmall);
     --border-style-primary: solid;

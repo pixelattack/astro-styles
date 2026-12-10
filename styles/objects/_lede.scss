@@ -2,7 +2,7 @@
 
 @layer objects {
   .o-lede {
-    max-inline-size: var(--lede-width, 55ch);
+    max-inline-size: var(--lede-width, var(--measure-complementary));
     font-style: var(--lede-font-style, normal);
     font-size: var(--lede-font-size, var(--font-size-content-xlarge));
     line-height: var(--lede-line-height, var(--line-height-snug));

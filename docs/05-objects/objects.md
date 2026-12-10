@@ -32,7 +32,7 @@ Layout patterns as `.o-<block>` classes, one file per object in `objects/`. Each
 
 ## Space
 
-- **Objects read the space scale by name**, with [`space()`](../02-tools/tools.md#spacename). Defaults are fluid tokens, never fixed lengths. The exceptions are relative to text: flow's `1em`, lede's `55ch`.
+- **Objects read the space scale by name**, with [`space()`](../02-tools/tools.md#spacename). Defaults are fluid tokens, never fixed lengths. The exceptions are relative to text: flow's `1em`, lede's `--measure-complementary`.
 - **Box and layout share one ladder.** `--xsmall` to `--2xlarge` read the one-step pairs `2xs-xs` to `xl-2xl` on both, so `o-box--large` padding and an `o-layout--large` gutter are always equal. Both default to `medium`. A new object with sizes uses the same ladder.
 - **A pair exists as long as both its steps do.** With fewer than four `positiveSteps` there's no `2xl`, so `--2xlarge` has no `xl-2xl` and the build stops. See the [minimum scale](../01-settings/config.md#add-a-space-size). Cluster reads `--space-s`. The grid's gutter is set in [`$grid`](../01-settings/config.md#grid).
 
@@ -61,5 +61,5 @@ The zone widths, the gutter and the custom properties that override them are in 
 ## Lede
 
 - **It's the introductory paragraph or summary**, usually right under a heading.
-- **Its width is for reading, not the container's.** `55ch` is in the lede's own font size, so the line stays about 55 characters at any size.
+- **Its width is for reading, not the container's.** `--measure-complementary`, 55ch by default, is in the lede's own font size, so the line keeps the same length at any size.
 - **Family and style default to the body's**, `--font-family-primary` and `normal`, so it brings no typeface. A design that sets ledes in italic or a serif sets `--lede-font-style` and `--lede-font-family`: for every lede on `:root` at the end of `main.scss`, or for one in a component.

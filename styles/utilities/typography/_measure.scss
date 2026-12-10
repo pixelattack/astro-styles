@@ -1,0 +1,9 @@
+/* #MEASURE */
+
+/* Caps the line length of text at `--measure-primary`. Width only. */
+
+@layer utilities {
+  .u-measure {
+    max-inline-size: var(--measure-primary);
+  }
+}

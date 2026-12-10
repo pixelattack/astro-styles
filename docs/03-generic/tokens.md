@@ -34,6 +34,7 @@ Each layer follows the smacss order that Prettier applies to declarations (`.pre
 - **A ladder is edited as a whole.** A step name promises its place in the ladder. Change one value on its own and `--font-weight-bold` can end up lighter than `--font-weight-regular`.
 - **Ladders are grouped by property and edited by hand**, even where values repeat (`--border-width-*`, `--outline-offset-*`).
 - **Type and space come from Utopia.** `--font-size-*` are the type ladder. Utopia's `--step-*` gives them their values and rebuilds them all together. See [`$type-scale`](../01-settings/config.md#type-scale).
+- **Measures are line lengths in `ch`**, worked out on the element that reads them, so a measure follows that element's font size. `1ch` is the width of `0`, wider than most letters: 65ch holds about 80 characters of Noto Sans.
 - **Durations and easings are `--motion-*`**, because transitions and animations both read them.
 - **Colors come from [Mineral UI](https://uxplanet.org/designing-systematic-colors-b5d2605b15c).** Every ladder shares one lightness per step, so a step gives about the same contrast in every color and in both modes. Grey is built on the same pattern. Each ladder's `110` is computed: it sits as far from `--black` as `010` sits from `--white`.
 - **Shadows are Mineral UI's five**, in `rem` and on `--black` at 0.2. They stay the same in dark mode, where a raised surface stands out by its fill.
@@ -56,6 +57,7 @@ Nothing else needs one. Lengths, durations and weights already have rank names. 
 - **As few as possible ship.** A token ships if the framework's own layers read it, or if it names a quality nearly every project needs (`muted`, `highlight`). A token that belongs to one component doesn't ship. A project adds the ones it needs.
 - **A color step is picked by its job.** In every ladder and both modes, text reads `070` and up, an edge that is the only sign of a control reads `060` and up (an input's border), and fills and dividers read `050` and down. `060` is never text: it's the same color in both modes, so it can't reach 4.5:1 in both.
 - **Each status has a background, a foreground and a border token**: `--background-color-error`, `--foreground-color-error`, `--border-color-error`. They're shared, so they live here: an error badge reads all three, and an invalid input reads `--border-color-error`.
+- **`--measure-primary` is for body text, `--measure-complementary` for ledes and display text.** `u-measure` reads the first, `o-lede` the second.
 - **An inherited property gets no token unless it has a second value.** `font-size` is set once on `body` and every element inherits it, so `body` reads the primitive. `font-family` has a second value for headings, so each value gets a token: `--font-family-primary` for `body`, `--font-family-complementary` for headings. Headings use six font sizes, not one, so they read the primitives directly.
 - **A property that doesn't inherit always gets a token**, such as `border-width`, because every rule that draws it reads it.
 - **A CSS keyword or a one-off value goes straight in**, with no primitive behind it: `--border-style-primary: solid`.
