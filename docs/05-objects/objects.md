@@ -7,6 +7,7 @@ Layout patterns as `.o-<block>` classes, one file per object in `objects/`. Each
 - [Space](#space)
 - [Combining objects](#combining-objects)
 - [Layout](#layout)
+- [Tiles](#tiles)
 - [Lists](#lists)
 - [Grid](#grid)
 - [Lede](#lede)
@@ -18,7 +19,7 @@ Layout patterns as `.o-<block>` classes, one file per object in `objects/`. Each
 - **A project may add its own objects.** Same rules: an `o-` partial in `@layer objects`, loaded in `main.scss` after the framework's.
 - **Everything sits in `@layer objects`.** It beats elements with any selector and loses to components and utilities, so a component or a utility on the same node always wins.
 - **Selectors are the object's class and its direct children** (`> *`, `> * + *`). Never a descendant or a type selector.
-- **No media queries.** An object adapts with fluid space and intrinsic sizing (`wrap`, `min()`, `minmax()`). What changes at a breakpoint is a responsive utility on the children, such as `u-width-1/2@tablet`. No responsive modifiers.
+- **No media queries.** An object adapts with fluid space and intrinsic sizing (`wrap`, `min()`, `minmax()`). What changes at a breakpoint is a responsive utility on the children, such as `u-width-1/2@tablet`. No responsive modifiers. An object may query its own width with a container query, as `o-tiles` does, but never the viewport's.
 
 ## Custom properties
 
@@ -33,7 +34,7 @@ Layout patterns as `.o-<block>` classes, one file per object in `objects/`. Each
 ## Space
 
 - **Objects read the space scale by name**, with [`space()`](../02-tools/tools.md#spacename). Defaults are fluid tokens, never fixed lengths. The exceptions are relative to text: flow's `1em`, lede's `--measure-complementary`.
-- **Box and layout share one ladder.** `--xsmall` to `--2xlarge` read the one-step pairs `2xs-xs` to `xl-2xl` on both, so `o-box--large` padding and an `o-layout--large` gutter are always equal. Both default to `medium`. A new object with sizes uses the same ladder.
+- **Box, layout and tiles share one ladder.** `--xsmall` to `--2xlarge` read the one-step pairs `2xs-xs` to `xl-2xl` on all three, so `o-box--large` padding, an `o-layout--large` gutter and an `o-tiles--large` gap are always equal. All default to `medium`. A new object with sizes uses the same ladder.
 - **A pair exists as long as both its steps do.** With fewer than four `positiveSteps` there's no `2xl`, so `--2xlarge` has no `xl-2xl` and the build stops. See the [minimum scale](../01-settings/config.md#add-a-space-size). Cluster reads `--space-s`. The grid's gutter is set in [`$grid`](../01-settings/config.md#grid).
 
 ## Combining objects
@@ -46,10 +47,29 @@ Layout patterns as `.o-<block>` classes, one file per object in `objects/`. Each
 - **Gutters are padding and a negative margin, not `gap`.** Fraction widths then add up to 100%: two `u-width-1/2` items fit in a row. With `gap`, they'd wrap. Rows use `row-gap`.
 - **Widths and offsets are utilities**, `u-width-*`, `u-push-*` and `u-pull-*`, not layout modifiers. They beat the item's `width: 100%` because `utilities` is a later layer.
 
+## Tiles
+
+- **Equal items whose column count follows the list's own width and how many items it holds.** The markup is the same for 2 items or 6, so a CMS can change the count. `o-layout`'s width utilities are written for one count.
+- **The columns, by the list's width** ([`$tiles`](../01-settings/config.md#tiles), 480, 720 and 960px by default):
+
+  | Items | under `two` | `two`–`three` | `three`–`four` | `four` and up |
+  | ----- | ----------- | ------------- | -------------- | ------------- |
+  | 2     | 1           | 2             | 2              | 2             |
+  | 3     | 1           | 2 + 1         | 3              | 3             |
+  | 4     | 1           | 2 + 2         | 2 + 2          | 4             |
+  | 5     | 1           | 2 + 2 + 1     | 3 + 2          | 3 + 2         |
+  | 6     | 1           | 2 + 2 + 2     | 3 + 3          | 3 + 3         |
+  | 7+    | 1           | rows of 2     | rows of 3      | rows of 3     |
+
+- **Four in a row only for exactly 4 items.** 4 + 1 and 4 + 2 are worse than 3 + 2 and 3 + 3.
+- **A short last row starts at the inline start**, and its items keep the column width. Items in a row are equal in height.
+- **Where `flex-wrap: balance` is supported** (Chrome 150+), rows even out: 7 items in rows of 3 make 3 + 2 + 2. Elsewhere the table holds as is.
+- **The list is its own container, so it needs a width from its parent.** In a block or an `o-layout__item` it fills the space. Directly in `o-cluster` or another flex row, an `auto` grid column, or with `fit-content`, it collapses: give it `flex: 1` or `inline-size: 100%` there.
+
 ## Lists
 
-- **`o-layout` works on a `ul`.** It removes the list's padding and markers itself, so it needs no `o-list-bare`.
-- **A `ul` without markers gets `role="list"`**, on `o-layout` and `o-list-bare` alike. Safari drops the list semantics of a list with `list-style: none` outside a `nav`.
+- **`o-layout` and `o-tiles` work on a `ul`.** They remove the list's padding and markers themselves, so they need no `o-list-bare`.
+- **A `ul` without markers gets `role="list"`**, on `o-layout`, `o-tiles` and `o-list-bare` alike. Safari drops the list semantics of a list with `list-style: none` outside a `nav`.
 
 ## Grid
 

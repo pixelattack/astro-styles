@@ -1,0 +1,134 @@
+/* #TILES */
+
+@use "sass:map";
+@use "../settings/config";
+@use "../tools" as t;
+
+/* The list's widths from which a second, third and fourth column are used */
+$-two: t.rem(map.get(config.$tiles, two));
+$-three: t.rem(map.get(config.$tiles, three));
+$-four: t.rem(map.get(config.$tiles, four));
+
+/*
+ * Equal items in rows. The column count comes from the list's own width
+ * and from how many items it holds, so the markup is the same for 2 items
+ * or 6. A short last row starts at the inline start. The widths are
+ * `$tiles` in the config: 480, 720 and 960px by default.
+ *
+ *   items   under two   two-three   three-four   four and up
+ *   2       1           2           2            2
+ *   3       1           2 + 1       3            3
+ *   4       1           2 + 2       2 + 2        4
+ *   5       1           2 + 2 + 1   3 + 2        3 + 2
+ *   6       1           2 + 2 + 2   3 + 3        3 + 3
+ *   7+      1           rows of 2   rows of 3    rows of 3
+ *
+ * Four in a row only for exactly 4 items: 4 + 1 and 4 + 2 are worse than
+ * 3 + 2 and 3 + 3.
+ *
+ *   <ul class="o-tiles" role="list">
+ *     <li class="o-tiles__item">…</li>
+ *     <li class="o-tiles__item">…</li>
+ *     <li class="o-tiles__item">…</li>
+ *   </ul>
+ *
+ * The list is its own query container (`tiles`), so it sizes from its
+ * width, not the viewport's, and a nested `o-tiles` from its own.
+ *
+ * WARNING: a container's width can't come from its items, so it must come
+ * from its parent. In a block, or an `o-layout__item` with a width
+ * utility, it fills the space. Where the parent sizes it by its content,
+ * it collapses to almost nothing: directly in `o-cluster` or another flex
+ * row, in an `auto` grid column, or with `inline-block` or `fit-content`.
+ * There, give it a width from outside, such as `flex: 1` or
+ * `inline-size: 100%`.
+ *
+ *   <div class="o-cluster">
+ *     <ul class="o-tiles" role="list" style="flex: 1">…</ul>
+ *   </div>
+ *
+ * Where `flex-wrap: balance` is supported (Chrome 150+), rows are evened
+ * out: 7 items in rows of 3 make 3 + 2 + 2, not 3 + 3 + 1.
+ */
+
+@layer objects {
+  .o-tiles {
+    --_tiles-gap: #{t.space(s-m)};
+    container: tiles / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    padding: 0;
+    gap: var(--_tiles-gap);
+    list-style: none;
+  }
+
+  /*
+   * An item is one column wide. It wraps as if 1px narrower, then grows
+   * back to the column, no further: a browser that rounds the width up
+   * (Firefox, to 1/60px) would otherwise find the row a hair too wide at
+   * some widths and wrap its last item.
+   */
+  .o-tiles__item {
+    --_tiles-columns: 1;
+    --_tiles-column: calc(
+      (100% - (var(--_tiles-columns) - 1) * var(--_tiles-gap)) /
+        var(--_tiles-columns)
+    );
+    flex: 1 0 calc(var(--_tiles-column) - 1px);
+    max-inline-size: var(--_tiles-column);
+  }
+
+  /*
+   * Change the gap between items, across and down. The sizes match
+   * `o-box`'s and `o-layout`'s, name for name. The default is the medium
+   * size, so there's no `--medium`. `--flush` removes it.
+   */
+  .o-tiles--flush {
+    --_tiles-gap: 0px;
+  }
+
+  .o-tiles--xsmall {
+    --_tiles-gap: #{t.space(2xs-xs)};
+  }
+
+  .o-tiles--small {
+    --_tiles-gap: #{t.space(xs-s)};
+  }
+
+  .o-tiles--large {
+    --_tiles-gap: #{t.space(m-l)};
+  }
+
+  .o-tiles--xlarge {
+    --_tiles-gap: #{t.space(l-xl)};
+  }
+
+  .o-tiles--2xlarge {
+    --_tiles-gap: #{t.space(xl-2xl)};
+  }
+
+  /* 2 or more items: 2 columns */
+  @container tiles (inline-size >= #{$-two}) {
+    .o-tiles:has(> .o-tiles__item:nth-child(2)) > .o-tiles__item {
+      --_tiles-columns: 2;
+    }
+  }
+
+  /* 3 or more items, but not exactly 4: 3 columns */
+  @container tiles (inline-size >= #{$-three}) {
+    .o-tiles:has(> .o-tiles__item:nth-child(3)):not(
+        :has(> .o-tiles__item:nth-child(4):last-child)
+      )
+      > .o-tiles__item {
+      --_tiles-columns: 3;
+    }
+  }
+
+  /* Exactly 4 items: 4 columns */
+  @container tiles (inline-size >= #{$-four}) {
+    .o-tiles:has(> .o-tiles__item:nth-child(4):last-child) > .o-tiles__item {
+      --_tiles-columns: 4;
+    }
+  }
+}

@@ -1,6 +1,8 @@
 /* #CONFIG */
 
+@use "sass:list";
 @use "sass:map";
+@use "sass:math";
 @use "sass:meta";
 
 $env: "dev" !default;
@@ -28,6 +30,13 @@ $grid: (
   wide: 1200,
   extra-wide: map.get($viewport, max),
   gutter: "xs-l",
+) !default;
+
+/* The widths of an `o-tiles` list from which it uses 2, 3 and 4 columns, in unitless px. */
+$tiles: (
+  two: 480,
+  three: 720,
+  four: 960,
 ) !default;
 
 $type-scale: (
@@ -58,4 +67,32 @@ $theme: magenta !default;
   @if not map.has-key($breakpoints, $name) {
     @error "`$show-breakpoints` has `#{meta.inspect($name)}`, which isn't in `$breakpoints`.";
   }
+}
+
+@function -tiles-is-valid($tiles) {
+  @if meta.type-of($tiles) != "map" or list.length(map.keys($tiles)) != 3 {
+    @return false;
+  }
+
+  $previous: 0;
+
+  @each $name in (two, three, four) {
+    $width: map.get($tiles, $name);
+
+    @if meta.type-of($width) != "number" or not math.is-unitless($width) {
+      @return false;
+    }
+
+    @if $width <= $previous {
+      @return false;
+    }
+
+    $previous: $width;
+  }
+
+  @return true;
+}
+
+@if not -tiles-is-valid($tiles) {
+  @error "`$tiles` must have `two`, `three` and `four` as ascending unitless pixels, such as `(two: 480, three: 720, four: 960)`, not `#{meta.inspect($tiles)}`.";
 }
