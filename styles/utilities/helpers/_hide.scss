@@ -13,9 +13,10 @@
 
   /*
    * Hide visually and from screen readers.
+   * `!important` beats unlayered styles
    */
 
   .u-hidden {
-    display: none;
+    display: none !important;
   }
 }
