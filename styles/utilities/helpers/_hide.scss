@@ -1,0 +1,21 @@
+/* #HIDE */
+
+@use "../../tools/" as t;
+
+@layer utilities {
+  /*
+   * Hide only visually, but have it available for screen readers
+   */
+
+  .u-hidden-visually {
+    @include t.hidden-visually;
+  }
+
+  /*
+   * Hide visually and from screen readers.
+   */
+
+  .u-hidden {
+    display: none;
+  }
+}
