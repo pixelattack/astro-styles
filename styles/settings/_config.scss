@@ -94,5 +94,5 @@ $theme: magenta !default;
 }
 
 @if not -tiles-is-valid($tiles) {
-  @error "`$tiles` must have `two`, `three` and `four` as ascending unitless pixels, such as `(two: 480, three: 720, four: 960)`, not `#{meta.inspect($tiles)}`.";
+  @error "`$tiles` must be exactly `two`, `three` and `four`, as ascending unitless pixels, such as `(two: 480, three: 720, four: 960)`, not `#{meta.inspect($tiles)}`.";
 }

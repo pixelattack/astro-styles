@@ -57,7 +57,7 @@ $-four: t.rem(map.get(config.$tiles, four));
     container: tiles / inline-size;
     display: flex;
     flex-wrap: wrap;
-    flex-wrap: balance;
+    flex-wrap: balance; /* Chrome 150+; others keep `wrap` */
     padding: 0;
     gap: var(--_tiles-gap);
     list-style: none;

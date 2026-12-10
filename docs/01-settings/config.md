@@ -134,7 +134,7 @@ The widths of an [`o-tiles`](../05-objects/objects.md#tiles) list from which it 
 
 - **Fit them to what the items hold.** Wider items, such as cards with an image, want each column to start later.
 - **They're the list's own width, not the viewport's**, and apply to every `o-tiles` in the project. A container query can't read a custom property, so there's no per-use override.
-- **A map without all three names, or with widths that don't grow from `two` to `four`, stops the build.**
+- **A map that isn't exactly `two`, `three` and `four`, or whose widths don't grow from `two` to `four`, stops the build.**
 
 ```scss
 /* src/styles/_settings.scss */
